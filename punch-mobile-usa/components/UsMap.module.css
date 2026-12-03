@@ -1,0 +1,233 @@
+.map {
+  --dot: color-mix(in srgb, var(--fg) 15%, var(--bg));
+  --lit: var(--fg);
+  position: relative;
+  width: 100%;
+}
+
+.map[data-tier="5g-plus"] {
+  --lit: var(--punch);
+}
+
+.map[data-tier="5g"] {
+  --lit: var(--fg);
+}
+
+.map[data-tier="lte"] {
+  --lit: var(--fg-muted);
+}
+
+.map svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.base circle {
+  fill: var(--dot);
+}
+
+/* draw-in: the mask wipes the country in from west to east, once */
+.wipe {
+  transform: translateX(-1200px);
+  animation: wipe 1.8s var(--ease-out) 0.15s forwards;
+}
+
+@keyframes wipe {
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* live network */
+.network {
+  transition: opacity var(--mid) var(--ease-out);
+}
+
+.map[data-lit="true"] .network {
+  opacity: 0.18;
+}
+
+.arcTrack {
+  fill: none;
+  stroke: var(--fg);
+  stroke-opacity: 0.07;
+  stroke-width: 1;
+}
+
+.arcPulse {
+  fill: none;
+  stroke: var(--punch);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation-name: travel;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  animation-iteration-count: infinite;
+}
+
+@keyframes travel {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 7;
+    opacity: 0;
+  }
+}
+
+.node {
+  fill: var(--fg);
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop 420ms var(--ease-out) forwards;
+}
+
+@keyframes pop {
+  to {
+    transform: scale(1);
+  }
+}
+
+.nodeRing {
+  fill: none;
+  stroke: var(--punch);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-ring 3.6s var(--ease-out) infinite;
+}
+
+@keyframes node-ring {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.3);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* a lit state */
+.lit circle {
+  fill: var(--lit);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: light 420ms var(--ease-out) both;
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ping .core {
+  fill: var(--punch);
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--punch);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2.4s var(--ease-out) infinite;
+}
+
+.ring2 {
+  animation-delay: 1.2s;
+}
+
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.sweep {
+  fill: var(--punch);
+  opacity: 0;
+  animation: sweep 7s linear 2s infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.35;
+  }
+  92% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(975px);
+    opacity: 0;
+  }
+}
+
+.caption {
+  margin-top: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wipe {
+    animation: none;
+    transform: none;
+  }
+
+  .node {
+    animation: none;
+    transform: none;
+  }
+
+  .lit circle {
+    animation: none;
+  }
+
+  .ring {
+    animation: none;
+    opacity: 0.6;
+  }
+
+  .ring2,
+  .sweep,
+  .arcPulse,
+  .nodeRing {
+    display: none;
+  }
+}

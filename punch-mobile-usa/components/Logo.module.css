@@ -1,0 +1,82 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  text-decoration: none;
+  color: var(--fg);
+  border-radius: var(--radius);
+}
+
+.logo:active {
+  opacity: 0.8;
+}
+
+.mark {
+  flex: none;
+}
+
+/* the signal arcs draw themselves in on load, and broadcast again on hover */
+.arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 700ms var(--ease-out) 200ms forwards;
+}
+
+.arc2 {
+  animation-delay: 380ms;
+}
+
+.logo:hover .arc {
+  animation: broadcast 900ms var(--ease-out) both;
+}
+
+.logo:hover .arc2 {
+  animation-delay: 140ms;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes broadcast {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.words {
+  display: grid;
+  line-height: 1;
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: 1.32rem;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.sub {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .logo:hover .arc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
