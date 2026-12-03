@@ -1,0 +1,233 @@
+.ticket {
+  /* the notches show whatever is behind the ticket */
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-0);
+  transition: border-color var(--fast) var(--ease-out), transform var(--mid) var(--ease-out);
+  color: var(--fg);
+}
+
+.ticket[data-featured] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 24px;
+}
+
+.holes {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.holes i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.holes i[data-punched="true"] {
+  border-color: transparent;
+  background: var(--cut, var(--paper));
+  box-shadow: var(--hole-shadow);
+}
+
+.name {
+  margin-top: var(--s-6);
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 118%;
+  font-size: min(2.4rem, 12.5cqi);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tagline {
+  margin-top: var(--s-2);
+  color: var(--fg-muted);
+  font-size: var(--t-small);
+}
+
+.topLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.price {
+  display: flex;
+  align-items: flex-start;
+  margin-top: var(--s-6);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(3rem, 4.4vw, 3.9rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.dollar {
+  margin-top: 0.12em;
+  margin-right: 2px;
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+
+.per {
+  align-self: flex-end;
+  margin-left: var(--s-1);
+  margin-bottom: 0.1em;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+.priceNote {
+  margin-top: var(--s-2);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* perforation + side notches */
+.perf {
+  position: relative;
+  height: 1px;
+  margin: var(--s-5) calc(var(--s-5) * -1);
+  background-image: linear-gradient(90deg, var(--line) 50%, transparent 0);
+  background-size: 10px 1px;
+}
+
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cut, var(--paper));
+  border: 1px solid var(--line);
+}
+
+.ticket[data-featured] .perf::before,
+.ticket[data-featured] .perf::after {
+  border-color: var(--ink);
+}
+
+.perf::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.perf::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.specs {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--t-small);
+}
+
+.specs dt {
+  color: var(--fg-muted);
+}
+
+.specs dd {
+  font-weight: 650;
+  text-align: right;
+}
+
+.features {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-5);
+  margin-bottom: var(--s-6);
+  font-size: var(--t-small);
+}
+
+.features li {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+}
+
+.features svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ok-text);
+}
+
+.cta {
+  margin-top: auto;
+}
+
+/* the punch: a hole stamps through the ticket when you choose it */
+.stamp {
+  position: absolute;
+  top: var(--s-5);
+  right: calc(var(--s-5) + 70px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cut, var(--paper));
+  box-shadow: var(--hole-shadow);
+  opacity: 0;
+  transform: scale(0);
+  pointer-events: none;
+}
+
+.ticket[data-punching] .stamp {
+  animation: stamp 260ms var(--ease-out) forwards;
+}
+
+.ticket[data-punching] {
+  animation: thud 260ms var(--ease-out);
+}
+
+@keyframes stamp {
+  60% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes thud {
+  40% {
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket[data-punching],
+  .ticket[data-punching] .stamp {
+    animation: none;
+  }
+}

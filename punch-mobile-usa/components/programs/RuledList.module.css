@@ -1,0 +1,100 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.row[data-numbered] {
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+}
+
+.idx {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 650;
+  transition: color var(--fast) var(--ease-out);
+}
+
+.detail {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+.arrow {
+  align-self: center;
+  color: var(--fg-muted);
+  transition:
+    transform var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out);
+}
+
+.row[data-link]:hover .title {
+  color: var(--accent-text);
+}
+
+.row[data-link]:hover .arrow {
+  color: var(--fg);
+  transform: translateX(3px);
+}
+
+.row[data-link]:active {
+  opacity: 0.75;
+}
+
+.row[data-link]:focus-visible {
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* larger rows: display-face titles, for lists that carry a section */
+.list[data-size="lg"] .row {
+  padding: var(--s-5) 0;
+}
+
+.list[data-size="lg"] .title {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: var(--t-3);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.list[data-size="lg"] .detail {
+  margin-top: var(--s-1);
+  font-size: var(--t-body);
+  max-width: 60ch;
+}
+
+@media (min-width: 720px) {
+  .list[data-size="lg"] .row[data-numbered] {
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+  }
+}

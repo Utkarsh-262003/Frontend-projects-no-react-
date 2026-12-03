@@ -1,0 +1,238 @@
+/* ── page head ── */
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.anatomy {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.url {
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.urlPath {
+  color: var(--fg-muted);
+}
+
+.urlKey {
+  color: var(--fg);
+}
+
+.urlId {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* ── how it works: ruled, numbered sequence ── */
+.steps {
+  border-top: 1px solid var(--fg);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.stepNo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--fg-muted);
+}
+
+.step:last-child .stepNo {
+  color: var(--fg);
+}
+
+.stepBody {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 60ch;
+}
+
+.stepBody p {
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+.code {
+  justify-self: start;
+  max-width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  overflow-wrap: anywhere;
+}
+
+.stepBody .code {
+  color: var(--fg);
+}
+
+.codePath {
+  color: var(--fg-muted);
+}
+
+.code b {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+@media (min-width: 720px) {
+  .step {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+}
+
+/* ── who it's for ── */
+.fine {
+  margin-top: var(--s-5);
+  max-width: 60ch;
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+/* ── apply ── */
+.form {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.group {
+  display: grid;
+  gap: var(--s-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  padding: 0;
+  margin-bottom: var(--s-1);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.checkBox {
+  align-items: center;
+  min-height: 48px;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  transition: border-color var(--fast) var(--ease-out);
+}
+
+.checkBox input {
+  margin: 0;
+}
+
+.checkBox:hover {
+  border-color: var(--fg-muted);
+}
+
+.checkBox:has(input:checked) {
+  border-color: var(--fg);
+}
+
+.checkBox:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.checkBox:has(input[aria-invalid="true"]) {
+  border-color: var(--bad-text);
+}
+
+.checkBox:active {
+  transform: translateY(1px);
+}
+
+.indent {
+  padding-left: calc(18px + var(--s-3));
+}
+
+.submitRow {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+}
+
+/* ── success ── */
+.done {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.doneTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.doneHead:focus {
+  outline: none;
+}
+
+.agentId {
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: clamp(2.4rem, 7vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.doneKv dd {
+  overflow-wrap: anywhere;
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+@media (max-width: 480px) {
+  .doneActions > * {
+    width: 100%;
+  }
+
+  .fitBtn {
+    padding-inline: var(--s-3);
+  }
+
+  .fitBtn :global(.arrow) {
+    display: none;
+  }
+}

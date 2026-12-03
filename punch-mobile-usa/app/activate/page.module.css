@@ -1,0 +1,28 @@
+/* Activate page head aside: what to have ready. */
+.need {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.need ul {
+  border-top: 1px solid var(--line);
+}
+
+.need li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-small);
+}
+
+.needIcon {
+  color: var(--fg-muted);
+}
+
+.needText {
+  display: block;
+  color: var(--fg-muted);
+}

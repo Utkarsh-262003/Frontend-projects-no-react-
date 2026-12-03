@@ -1,0 +1,122 @@
+.wrap {
+  padding-block: clamp(72px, 12vw, 160px);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.art {
+  width: 100%;
+  max-width: 320px;
+  justify-self: center;
+  overflow: visible;
+}
+
+.bar {
+  fill: var(--fg);
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+/* the bars fall away tallest-first; only the first survives, flickering */
+.bar:not(:first-child) {
+  animation: fall 560ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+.bar:first-child {
+  fill: var(--punch);
+  animation: flicker 2.4s steps(1) 1.6s infinite;
+}
+
+@keyframes fall {
+  from {
+    transform: scaleY(1);
+    fill: var(--fg);
+  }
+  to {
+    transform: scaleY(0.1);
+    fill: var(--line);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  72%,
+  78% {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+
+.cross path {
+  fill: none;
+  stroke: var(--punch);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw-x 500ms var(--ease-out) 900ms forwards;
+}
+
+@keyframes draw-x {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ground {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-5);
+  margin-top: var(--s-3);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    max-width: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar:first-child {
+    animation: none;
+  }
+
+  .bar:not(:first-child) {
+    animation: none;
+    transform: scaleY(0.1);
+    fill: var(--line);
+  }
+
+  .cross path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

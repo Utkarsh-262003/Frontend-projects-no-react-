@@ -1,0 +1,120 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.text {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.label {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.desc {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.switch:focus-visible {
+  outline: none;
+}
+
+.switch:focus-visible .track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.state {
+  min-width: 3ch;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--fg-muted);
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 28px;
+  border: 1px solid var(--fg-muted);
+  border-radius: 999px;
+  background: var(--field-bg);
+  transition:
+    background-color var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--fg-muted);
+  transition:
+    transform var(--mid) var(--ease-out),
+    background-color var(--fast) var(--ease-out);
+}
+
+.switch:hover .track {
+  border-color: var(--fg);
+}
+
+.switch:active .thumb {
+  transform: scale(0.9);
+}
+
+.switch[aria-checked="true"] .state {
+  color: var(--fg);
+}
+
+.switch[aria-checked="true"] .track {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+.switch[aria-checked="true"] .thumb {
+  background: var(--bg);
+  transform: translateX(20px);
+}
+
+.switch[aria-checked="true"]:active .thumb {
+  transform: translateX(20px) scale(0.9);
+}
+
+.switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.switch:disabled:active .thumb {
+  transform: none;
+}
+
+.switch[aria-checked="true"]:disabled:active .thumb {
+  transform: translateX(20px);
+}

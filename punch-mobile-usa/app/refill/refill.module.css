@@ -1,0 +1,463 @@
+/* Refill — three-step flow beside a live order summary; the receipt is a perforated slip that prints on its own. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--s-8);
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}
+
+.main {
+  display: grid;
+  align-content: start;
+  gap: var(--s-6);
+  min-width: 0;
+  max-width: 760px;
+}
+
+.stepHead {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+.stepBody {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.findForm {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .actions > span:empty {
+    display: none;
+  }
+}
+
+/* ── Sample account ── */
+.account {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--field-bg);
+}
+
+.accountHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.masked {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.accountSpecs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+}
+
+.accountSpecs > div {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 560px) {
+  .accountSpecs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .accountSpecs > div + div {
+    padding-left: var(--s-4);
+    border-left: 1px solid var(--line);
+  }
+}
+
+.accountSpecs dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.accountSpecs dd {
+  font-weight: 600;
+}
+
+.usage {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.usageHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+
+.accountFine {
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+/* ── Choose ── */
+.modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.addons {
+  border-top: 1px solid var(--line);
+}
+
+.addons > li {
+  border-bottom: 1px solid var(--line);
+}
+
+label.addon {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-2);
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+label.addon:hover {
+  background: var(--surface);
+}
+
+.addonBody {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.addonName {
+  font-size: var(--t-body);
+  font-weight: 650;
+}
+
+.addonDetail {
+  color: var(--fg-muted);
+}
+
+.addonPrice {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.addon:has(input:checked) .addonPrice {
+  color: var(--fg);
+}
+
+/* ── Summary rail ── */
+.summary {
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.sumLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.sumItems {
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-small);
+}
+
+.sumItems li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.sumEmpty {
+  padding-block: var(--s-2);
+}
+
+.sumTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: 2px solid var(--fg);
+  font-weight: 600;
+}
+
+.sumTotalNum {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 2.2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.agent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+.agent :global(.dot) {
+  color: var(--punch);
+}
+
+.agent b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.sumFoot {
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+.inlineLink {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration-color: var(--punch);
+  white-space: nowrap;
+  transition: color var(--fast) var(--ease-out);
+}
+
+.inlineLink:hover {
+  color: var(--accent-text);
+}
+
+.inlineLink:active {
+  opacity: 0.7;
+}
+
+/* ── Receipt ── */
+.done {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+}
+
+.doneHead {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.receipt {
+  --pad: var(--s-5);
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--s-6) var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-0);
+}
+
+@media (min-width: 560px) {
+  .receipt {
+    --pad: var(--s-6);
+  }
+}
+
+.receiptHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 2px solid var(--fg);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.confirm {
+  display: grid;
+  gap: var(--s-1);
+}
+
+.confirmId {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.receiptKv dd {
+  overflow-wrap: anywhere;
+}
+
+.perf {
+  position: relative;
+  height: 1px;
+  margin-inline: calc(var(--pad) * -1);
+  background-image: linear-gradient(90deg, var(--line) 50%, transparent 0);
+  background-size: 10px 1px;
+}
+
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.perf::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.perf::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.receiptTable td:first-child {
+  white-space: normal;
+}
+
+.receiptTable th:first-child,
+.receiptTable td:first-child {
+  padding-left: 0;
+}
+
+.receiptTable th:last-child,
+.receiptTable td:last-child {
+  padding-right: 0;
+}
+
+.receiptTable tfoot th,
+.receiptTable tfoot td {
+  padding-top: var(--s-4);
+  border-bottom: 0;
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+
+.receiptTable .receiptTotal {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.receiptFine {
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+
+  .flowSection {
+    padding: 0 !important;
+  }
+
+  .receipt {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .perf::before,
+  .perf::after {
+    display: none;
+  }
+}

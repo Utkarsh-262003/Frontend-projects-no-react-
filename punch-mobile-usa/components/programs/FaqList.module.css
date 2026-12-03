@@ -1,0 +1,32 @@
+.item summary:focus-visible {
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.item summary:active {
+  opacity: 0.8;
+}
+
+.q {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.topic {
+  flex: none;
+  margin-left: auto;
+}
+
+.mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--punch-soft);
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .topic {
+    display: none;
+  }
+}

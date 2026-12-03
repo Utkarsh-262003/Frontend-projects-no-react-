@@ -1,0 +1,315 @@
+/* ── signed out ── */
+.gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.signin {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.gateSide {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+
+.gateTitle {
+  max-width: 20ch;
+  margin-bottom: var(--s-2);
+}
+
+@media (min-width: 960px) {
+  .gate {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-8);
+  }
+
+  .gateSide {
+    padding-top: var(--s-5);
+  }
+}
+
+/* ── head aside: the line ── */
+.lineCard {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.lineNo {
+  padding-block: var(--s-4);
+  border-block: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.lineMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ── dashboard grid ── */
+.dash {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .dash {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-8);
+  }
+}
+
+/* usage readout */
+.usage {
+  min-width: 0;
+}
+
+.usageHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--fg);
+}
+
+.usageHead :global(.mono) {
+  color: var(--fg);
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(5rem, 15vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+
+.unit {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-stretch: 112%;
+  font-size: var(--t-3);
+  letter-spacing: -0.01em;
+  color: var(--fg-muted);
+}
+
+.of {
+  margin-top: var(--s-4);
+  color: var(--fg-muted);
+}
+
+.of b {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.meterBlock {
+  margin-top: var(--s-5);
+}
+
+.meterLg {
+  height: 12px;
+}
+
+.meterLg[data-level="high"] > span {
+  background: var(--warn-text);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: var(--s-6);
+  border-top: 1px solid var(--line);
+}
+
+.stats > div {
+  min-width: 0;
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.stats dd {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-3);
+}
+
+.statNum,
+.statText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.statNum {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+}
+
+/* sits on the same baseline box as the numerals beside it */
+.statText {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(2rem, 3.4vw, 2.75rem);
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  letter-spacing: -0.01em;
+}
+
+.statUnit {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+.meterSm {
+  height: 4px;
+  margin-top: var(--s-2);
+}
+
+@media (min-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stats > div {
+    padding: var(--s-4) var(--s-4) var(--s-4) 0;
+    border-bottom: 0;
+  }
+
+  .stats > div + div {
+    padding-left: var(--s-4);
+    border-left: 1px solid var(--line);
+  }
+}
+
+.usage :global(.notice) {
+  margin-top: var(--s-5);
+}
+
+/* plan panel */
+.plan {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.planTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.planName {
+  margin-top: var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: clamp(2.2rem, 3.6vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.planPrice {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.4rem, 3.4vw, 3rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.dollar {
+  margin-top: 0.12em;
+  margin-right: 2px;
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+
+.per {
+  align-self: flex-end;
+  margin-left: var(--s-1);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+.planKv {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.planActions {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+/* ── activity ── */
+.activityHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+
+.activityTitle {
+  margin-top: var(--s-2);
+  max-width: 18ch;
+}
+
+.emptyWrap {
+  border-top: 1px solid var(--line);
+}

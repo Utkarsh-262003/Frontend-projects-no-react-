@@ -1,0 +1,73 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--chalk);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+.toggle:hover {
+  background: var(--ink-2);
+}
+
+.toggle:active {
+  background: var(--ink-3);
+}
+
+.toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.toggle svg {
+  overflow: visible;
+}
+
+/* sun: small body, rays out, shadow parked off to the corner */
+.body {
+  transform-origin: 12px 12px;
+  transform: scale(0.55);
+}
+
+.shadow {
+  transform: translate(14px, -14px);
+}
+
+.rays {
+  transform-origin: 12px 12px;
+}
+
+/* moon: body grows, rays retract and spin away, the shadow slides in to carve a crescent */
+.toggle[data-theme="dark"] .body {
+  transform: scale(1);
+}
+
+.toggle[data-theme="dark"] .shadow {
+  transform: translate(5px, -5px);
+}
+
+.toggle[data-theme="dark"] .rays {
+  transform: rotate(-60deg) scale(0);
+  opacity: 0;
+}
+
+.toggle[data-ready="true"] .body,
+.toggle[data-ready="true"] .shadow,
+.toggle[data-ready="true"] .rays {
+  transition:
+    transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 320ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle[data-ready="true"] .body,
+  .toggle[data-ready="true"] .shadow,
+  .toggle[data-ready="true"] .rays {
+    transition: none;
+  }
+}
