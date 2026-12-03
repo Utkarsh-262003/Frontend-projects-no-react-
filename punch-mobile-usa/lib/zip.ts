@@ -87,6 +87,6 @@ export function estimateCoverage(rawZip: string): CoverageResult {
   const roll = h % 100;
   const tier: Tier = roll < 38 ? "5g-plus" : roll < 84 ? "5g" : "lte";
   const base = tier === "5g-plus" ? 4 : tier === "5g" ? 3 : 2;
-  const bars = Math.min(5, base + ((h >> 8) % 2)) as 1 | 2 | 3 | 4 | 5;
+  const bars = Math.min(5, base + ((h >>> 8) % 2)) as 1 | 2 | 3 | 4 | 5;
   return { ok: true, zip, state, stateName: stateName(state), tier, bars };
 }

@@ -16,22 +16,22 @@ Open http://localhost:3000.
 
 ## Deploy to Vercel
 
-1. Push this repository to GitHub.
+1. **Get the code onto the branch Vercel deploys.** Vercel builds the repository's default branch (`main`) for production. If this folder is still only on a feature branch, merge that branch into `main` first — or, in Vercel, set **Settings → Git → Production Branch** to that branch.
 2. In Vercel: **Add New → Project**, import the repository.
 3. Set **Root Directory** to `punch-mobile-usa` (this folder). Framework preset: **Next.js** (auto-detected). No environment variables are needed.
-4. Deploy.
+4. Deploy, then open the URL in a private/incognito window before sharing it. Preview deployments (non-production branches) can sit behind Vercel's login if **Deployment Protection** is on; production deployments are public.
 
 ## Demo script (2 minutes)
 
 | Try this | Where |
 |---|---|
-| Type ZIP `21620` (or any ZIP) — the map lights up your state | Home hero, `/coverage` |
+| Type ZIP `78701` (or any ZIP) — the map lights up your state | Home hero, `/coverage` |
 | "Check my phone" → "use a test IMEI" | Home hero, `/bring-your-phone` |
 | Switch lines 1–5 and watch every price change | Home, `/plans` |
 | Choose a plan → checkout → "Use test card" → place order | `/checkout` |
 | Activate a SIM with "Use test SIM number" → get a number + eSIM QR | `/activate` |
 | Refill any 10-digit number | `/refill` |
-| Apply as an agent → open the portal → copy your link / QR → place an order through it → it shows up in the portal | `/agents`, `/agents/portal` |
+| Apply as an agent → open the portal → "Start an assisted sale" → place an order → it shows up in the portal (run this in **one browser** — demo data lives in that browser) | `/agents`, `/agents/portal` |
 | Open "Ask Punch" (bottom right), type a ZIP or an IMEI | everywhere |
 | Moon/sun icon in the header | dark / light theme |
 | "Reset demo data" in the footer | clears everything |

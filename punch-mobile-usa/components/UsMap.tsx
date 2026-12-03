@@ -14,6 +14,11 @@ type MapData = {
 
 const MAP = data as unknown as MapData;
 const R = 3.5;
+/** Signal radius around the ping, in map units — makes small states read as lit too. */
+const HALO = 95;
+const ALL_DOTS: { st: string; x: number; y: number }[] = Object.entries(MAP.dots).flatMap(([st, pts]) =>
+  pts.map(([x, y]) => ({ st, x, y })),
+);
 
 /** Major metros, pre-projected into the map's Albers USA space (975 × 610). */
 const CITY: Record<string, [number, number]> = {
@@ -140,6 +145,25 @@ export function UsMap({
         <BaseDots mask={maskId} />
         {network ? <Network /> : null}
 
+        {center ? (
+          <g className={styles.halo} key={`h-${state}`}>
+            {ALL_DOTS.filter((d) => d.st !== state && Math.hypot(d.x - center[0], d.y - center[1]) < HALO).map((d) => {
+              const dist = Math.hypot(d.x - center[0], d.y - center[1]);
+              return (
+                <circle
+                  key={`${d.x}-${d.y}`}
+                  cx={d.x}
+                  cy={d.y}
+                  r={R}
+                  style={{
+                    opacity: Number((0.75 * (1 - dist / HALO)).toFixed(2)),
+                    animationDelay: `${Math.round(dist * 2.2)}ms`,
+                  }}
+                />
+              );
+            })}
+          </g>
+        ) : null}
         {pts && center ? (
           <g className={styles.lit} key={state ?? ""}>
             {pts.map(([x, y]) => (

@@ -123,6 +123,25 @@
   }
 }
 
+/* signal radius: neighbouring dots fade in around the ping, weaker with distance */
+.halo circle {
+  fill: var(--lit);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 520ms var(--ease-out) both;
+}
+
+@keyframes halo {
+  from {
+    transform: scale(0.2);
+    fill-opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    fill-opacity: 1;
+  }
+}
+
 /* a lit state */
 .lit circle {
   fill: var(--lit);
@@ -215,7 +234,8 @@
     transform: none;
   }
 
-  .lit circle {
+  .lit circle,
+  .halo circle {
     animation: none;
   }
 

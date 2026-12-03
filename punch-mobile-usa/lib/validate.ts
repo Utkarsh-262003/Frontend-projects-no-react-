@@ -129,7 +129,7 @@ export function assignNumber(areaCode: string, seed: string): string {
   const ac = /^\d{3}$/.test(areaCode) ? areaCode : "301";
   const h = hash(seed + ac);
   const mid = 200 + (h % 700);
-  const end = String((h >> 10) % 10000).padStart(4, "0");
+  const end = String((h >>> 10) % 10000).padStart(4, "0");
   return `${ac}${mid}${end}`;
 }
 
@@ -143,7 +143,7 @@ export function makeId(prefix = "PM"): string {
 
 /** Valid test numbers people can paste into the demo. */
 export const DEMO_INPUTS = {
-  zip: "21620",
+  zip: "78701",
   imei: "352099001761481",
   iccid: "8901260123456789011",
   card: "4242 4242 4242 4242",
