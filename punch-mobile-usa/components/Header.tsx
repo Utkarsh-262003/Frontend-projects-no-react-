@@ -82,10 +82,12 @@ export function Header() {
           </nav>
 
           <div className={styles.actions}>
-            <ThemeToggle />
+            <span className={styles.hideXs}>
+              <ThemeToggle />
+            </span>
             <Link
               href="/account"
-              className={styles.iconLink}
+              className={`${styles.iconLink} ${styles.hideXs}`}
               aria-current={isActive("/account") ? "page" : undefined}
             >
               <Icon name="user" />
@@ -128,6 +130,10 @@ export function Header() {
               </li>
             ))}
           </ol>
+          <div className={styles.sheetTheme}>
+            <span className="eyebrow">Theme</span>
+            <ThemeToggle />
+          </div>
           <Link href="/plans" className="btn btn--primary btn--lg btn--block">
             See plans <Icon name="arrow" className="arrow" />
           </Link>

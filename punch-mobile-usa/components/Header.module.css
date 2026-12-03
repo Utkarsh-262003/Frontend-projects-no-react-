@@ -274,3 +274,24 @@
     display: none;
   }
 }
+
+.sheetTheme {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-6);
+}
+
+.hideXs {
+  display: contents;
+}
+
+@media (max-width: 400px) {
+  .inner {
+    gap: var(--s-3);
+  }
+
+  .hideXs {
+    display: none;
+  }
+}

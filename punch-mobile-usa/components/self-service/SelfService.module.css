@@ -1,0 +1,448 @@
+/* Shared parts for the self-service flows (activate, refill, coverage, bring your phone).
+ * Every selector is anchored to a local class (CSS Modules purity). */
+
+/* ── Field helpers ── */
+.labelRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+
+.optional {
+  margin-left: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.textBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--punch);
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease-out);
+}
+
+.textBtn:hover {
+  color: var(--accent-text);
+}
+
+.textBtn:active {
+  opacity: 0.7;
+}
+
+.textBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration-color: var(--line);
+}
+
+/* ── Radio cards with a punched hole ── */
+label.marked {
+  padding-right: var(--s-7);
+}
+
+.hole {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--fg-muted);
+  border-radius: 50%;
+  background: var(--bg);
+  transition:
+    background-color var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out);
+}
+
+input:checked ~ .hole {
+  border-color: var(--punch);
+  background: var(--punch);
+  box-shadow: var(--hole-shadow);
+}
+
+.planGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+@media (min-width: 560px) {
+  .planGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+label.planChoice {
+  align-content: start;
+  gap: var(--s-2);
+  padding-block: var(--s-4) var(--s-5);
+}
+
+.planTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 24px;
+}
+
+.planName {
+  margin-top: var(--s-2);
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.planPrice {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.per {
+  margin-left: var(--s-1);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+/* ── Card fields ── */
+.cardSet {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cardSet:disabled {
+  opacity: 0.6;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.cardGrid {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.cardPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.tagWrap {
+  position: relative;
+}
+
+input.tagged {
+  padding-right: var(--s-9);
+}
+
+.tag {
+  position: absolute;
+  top: 50%;
+  right: var(--s-4);
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  pointer-events: none;
+}
+
+.cardNotice {
+  margin-top: var(--s-5);
+}
+
+/* ── Stepper (extends the global .steps) ── */
+ol.stepper {
+  margin: 0;
+  padding-bottom: var(--s-1);
+}
+
+ol.stepper li {
+  position: relative;
+}
+
+.stepValue {
+  display: none;
+}
+
+.stepHit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.stepHit:focus-visible {
+  outline-offset: 0;
+}
+
+ol.stepper li:has(.stepHit:hover) .stepLabel {
+  text-decoration: underline;
+  text-decoration-color: var(--punch);
+  text-underline-offset: 0.25em;
+}
+
+ol.stepper li:has(.stepHit:active) {
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  ol.stepper li:not([aria-current="step"]) .stepLabel {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  ol.vertical {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  ol.vertical li {
+    display: grid;
+    grid-template-columns: var(--s-6) minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--s-2);
+    row-gap: var(--s-1);
+    flex: none;
+    min-width: 0;
+    padding: var(--s-4) 0 var(--s-4) var(--s-4);
+    border-top: 0;
+    border-left: 2px solid var(--line);
+    white-space: normal;
+  }
+
+  ol.vertical li::before {
+    grid-row: 1 / span 2;
+  }
+
+  ol.vertical li[aria-current="step"] {
+    border-left-color: var(--punch);
+  }
+
+  ol.vertical li[data-done="true"] {
+    border-left-color: var(--fg);
+  }
+
+  ol.vertical .stepValue {
+    display: block;
+    grid-column: 2;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: var(--t-micro);
+    font-weight: 400;
+    color: var(--fg-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* ── QR code tile: always paper, so the ink modules read on any band ── */
+.qr {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  /* QR codes need dark-on-light in both themes */
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.qr svg {
+  width: 100%;
+  height: auto;
+}
+
+.qr[data-loading="true"] {
+  background:
+    repeating-linear-gradient(90deg, var(--paper-2) 0 8px, transparent 8px 16px),
+    var(--paper-0);
+  background-clip: content-box, padding-box;
+}
+
+/* ── Next-step link rows ── */
+.next {
+  border-top: 1px solid var(--line);
+}
+
+.next li {
+  border-bottom: 1px solid var(--line);
+}
+
+.nextLink {
+  display: grid;
+  grid-template-columns: var(--s-7) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  text-decoration: none;
+}
+
+.nextLink:active {
+  opacity: 0.75;
+}
+
+.nextNo {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+.nextText {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.nextTitle {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: text-decoration-color var(--fast) var(--ease-out);
+}
+
+.nextDetail {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+.nextArrow {
+  flex: none;
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.nextLink:hover .nextTitle {
+  text-decoration-color: var(--punch);
+}
+
+.nextLink:hover .nextArrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 420px) {
+  .nextLink {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .nextNo {
+    display: none;
+  }
+}
+
+/* ── Fieldsets ── */
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.legendHint {
+  margin-top: var(--s-1);
+}
+
+.fieldsetBody {
+  margin-top: var(--s-3);
+}
+
+.groupError {
+  margin-top: var(--s-3);
+}
+
+.groupError:focus {
+  outline: none;
+}
+
+/* ── Simple radio cards ── */
+.choiceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+@media (min-width: 560px) {
+  .choiceRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+label.choiceCard {
+  align-content: start;
+  gap: var(--s-2);
+  padding-block: var(--s-4) var(--s-5);
+}
+
+.choiceIcon {
+  margin-bottom: var(--s-2);
+  color: var(--fg-muted);
+  transition: color var(--fast) var(--ease-out);
+}
+
+input:checked ~ .choiceIcon {
+  color: var(--fg);
+}

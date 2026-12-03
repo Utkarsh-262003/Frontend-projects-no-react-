@@ -94,6 +94,10 @@ export type AgentApplication = {
   phone: string;
   business?: string;
   state: string;
+  /** How they sell: retail, door-to-door, events, online… */
+  channels?: string[];
+  /** Demo Agent ID issued on approval. */
+  agentId?: string;
 };
 
 type State = {
@@ -296,7 +300,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
   const agentSignOut = useCallback(() => setState((s) => ({ ...s, agentSession: null })), []);
 
-  const resetDemo = useCallback(() => setState(EMPTY), []);
+  const resetDemo = useCallback(() => {
+    // Also clear the per-feature keys pages keep on their own (auto-refill, support messages…), but keep the theme.
+    try {
+      for (const k of Object.keys(window.localStorage)) {
+        if (k.startsWith("punch:") && k !== KEY && k !== "punch:theme") window.localStorage.removeItem(k);
+      }
+    } catch {
+      /* storage blocked */
+    }
+    setState(EMPTY);
+  }, []);
 
   const value = useMemo<Store>(
     () => ({
@@ -351,7 +365,9 @@ export function useStore(): Store {
 
 /** $25 or $25.50 */
 export function money(n: number): string {
-  return Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`;
+  return Number.isInteger(n)
+    ? `$${n.toLocaleString("en-US")}`
+    : `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function fmtDate(iso: string): string {

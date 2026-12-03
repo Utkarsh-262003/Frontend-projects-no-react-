@@ -9,7 +9,14 @@ import { Header } from "@/components/Header";
 import { StoreProvider } from "@/lib/store";
 import { THEME_SCRIPT } from "@/lib/theme";
 
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Punch Mobile USA — Prepaid 5G wireless, no contract",
     template: "%s · Punch Mobile USA",

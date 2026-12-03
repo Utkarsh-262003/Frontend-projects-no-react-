@@ -1,0 +1,263 @@
+.line {
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-0);
+}
+
+/* ── Head ───────────────────────────────────────────────── */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.headText {
+  display: grid;
+  gap: var(--s-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 125%;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.headPrice {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.headUnit {
+  margin-left: 2px;
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+.remove {
+  padding: 0 var(--s-3);
+  color: var(--fg-muted);
+}
+
+.remove:hover {
+  color: var(--bad-text);
+}
+
+@container (max-width: 420px) {
+  .removeText {
+    display: none;
+  }
+
+  .head {
+    gap: var(--s-3);
+    padding-inline: var(--s-4);
+  }
+
+  .title,
+  .headPrice {
+    font-size: 1.15rem;
+  }
+}
+
+/* ── Rows ───────────────────────────────────────────────── */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.rowLabel {
+  padding-top: var(--s-1);
+}
+
+.rowBody {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+@container (min-width: 620px) {
+  .row {
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+}
+
+@container (max-width: 420px) {
+  .row {
+    padding: var(--s-4);
+  }
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+@container (min-width: 820px) {
+  .plans {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.planChoice {
+  padding: var(--s-3) var(--s-4);
+}
+
+.planChoice :global(.choice__title) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.01em;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+@container (max-width: 440px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Device ─────────────────────────────────────────────── */
+.verdictSlot:empty {
+  display: none;
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+
+.verdictList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  font-size: var(--t-small);
+}
+
+.verdictList li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.verdictList li[data-on="true"] svg {
+  color: var(--ok-text);
+}
+
+.verdictList li[data-on="false"] {
+  color: var(--fg-muted);
+}
+
+.aside {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+.textBtn,
+.inlineLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--punch);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease-out);
+}
+
+.textBtn:hover,
+.inlineLink:hover {
+  color: var(--accent-text);
+}
+
+.textBtn:active,
+.inlineLink:active {
+  opacity: 0.7;
+}
+
+.phone {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.phoneThumb {
+  display: block;
+  width: 24px;
+}
+
+.phoneText {
+  display: grid;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.phoneName {
+  font-weight: 650;
+}
+
+.phoneMeta {
+  font-size: var(--t-small);
+  color: var(--fg-muted);
+}
+
+/* ── Number ─────────────────────────────────────────────── */
+.areaCode {
+  max-width: 240px;
+}
+
+.port {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-2);
+}
+
+.portNote {
+  margin: 0;
+}
+
+/* the catalogue drop shadow is too heavy at thumbnail size */
+.phoneThumb svg {
+  filter: none;
+}

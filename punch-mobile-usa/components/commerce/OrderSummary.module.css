@@ -1,0 +1,285 @@
+/* a receipt: same perforation + notches as the plan tickets */
+.summary {
+  --pad: var(--s-5);
+  --cut: var(--bg);
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--paper-0);
+}
+
+@media (min-width: 1000px) {
+  .summary {
+    --pad: var(--s-6);
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--fg);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+/* ── Lines ──────────────────────────────────────────────── */
+.line {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.lineTop {
+  display: grid;
+  grid-template-columns: var(--s-6) minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.lineNo {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+.lineName {
+  font-weight: 650;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.unit {
+  margin-left: 1px;
+  font-size: var(--t-micro);
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+.lineSub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-1);
+  padding-left: var(--s-6);
+  font-size: var(--t-small);
+}
+
+.device {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.thumb {
+  display: block;
+  flex: none;
+  width: 10px;
+}
+
+.thumb svg {
+  filter: none;
+}
+
+.muted {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  margin-top: var(--s-1);
+  padding-left: var(--s-6);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+}
+
+/* ── Totals ─────────────────────────────────────────────── */
+.totals {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-4);
+  font-size: var(--t-small);
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.totals dt {
+  color: var(--fg-muted);
+}
+
+.totals dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.strong dt,
+.strong dd {
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.saving {
+  color: var(--ok-text);
+}
+
+.nudge {
+  margin-top: var(--s-4);
+  padding: var(--s-2) var(--s-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+.perf {
+  position: relative;
+  height: 1px;
+  margin: var(--s-5) calc(var(--pad) * -1);
+  background-image: linear-gradient(90deg, var(--line) 50%, transparent 0);
+  background-size: 10px 1px;
+}
+
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--cut);
+}
+
+.perf::before {
+  left: -12px;
+  clip-path: inset(0 0 0 50%);
+}
+
+.perf::after {
+  right: -12px;
+  clip-path: inset(0 50% 0 0);
+}
+
+.due {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-4);
+}
+
+.dueLabel {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.dueAmount {
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: clamp(2.2rem, 3vw, 2.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.dollar {
+  margin-top: 0.12em;
+  margin-right: 2px;
+  font-size: 0.45em;
+  letter-spacing: 0;
+}
+
+.dueNote {
+  margin-top: var(--s-3);
+  font-size: var(--t-micro);
+  color: var(--fg-muted);
+}
+
+/* ── Agent ──────────────────────────────────────────────── */
+.agent {
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.credited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-size: var(--t-small);
+}
+
+.credited p {
+  flex: 1;
+  min-width: 0;
+}
+
+.credited > :global(.dot) {
+  color: var(--ok-text);
+}
+
+.credited b {
+  font-weight: 600;
+}
+
+.agentRow {
+  margin-top: var(--s-1);
+}
+
+.textBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--punch);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease-out);
+}
+
+.textBtn:hover {
+  color: var(--accent-text);
+}
+
+.textBtn:active {
+  opacity: 0.7;
+}
+
+.lines {
+  display: grid;
+}
